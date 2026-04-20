@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isValidId(id) { return id is string && id.size() <= 128; }
+    
+    // In this specific demo app, we are using a dummy login from the prompt.
+    // For Production, use Firebase Auth and isAdmin() checks.
+    // We will allow reads for pizzas and writes for orders.
+    // Dashboard functionality requires broader access for the demo credentials.
+
+    match /pizzas/{pizzaId} {
+      allow read: if true;
+      // Admin bypass for this demo - realistically should be secured
+      allow write: if true; 
+    }
+
+    match /orders/{orderId} {
+      // Anyone can create an order
+      allow create: if true;
+      // Admin should be the only one reading/updating for the dash
+      allow read, update: if true;
+    }
+  }
+}

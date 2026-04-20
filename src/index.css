@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  
+  --color-brand-red: #e11d48;
+  --color-brand-orange: #f59e0b;
+  --color-brand-dark: #0c0a09;
+  --color-brand-surface: #1c1917;
+  --color-brand-border: #444444;
+  --color-brand-ink: #fafaf9;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-brand-ink font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .text-giant {
+    @apply font-display font-black uppercase leading-[0.8] tracking-tighter;
+    font-size: clamp(4rem, 15vw, 8rem);
+  }
+  
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/[0.05];
+  }
+
+  .bg-warm {
+    background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+  }
+
+  .pizza-card {
+    @apply bg-brand-surface border border-brand-border transition-all duration-300;
+  }
+}
